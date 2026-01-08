@@ -25,7 +25,7 @@ var map = new ol.Map({
    })
  ],
  view: new ol.View({
-   center: ol.proj.fromLonLat([2.584, 48.841]),
+   center: ol.proj.fromLonLat([2.3522, 48.8566]),
    zoom: 12,
    maxZoom: 20,
  })
