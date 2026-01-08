@@ -1,0 +1,29 @@
+html
+  head
+    title Recherche
+    // Lien vers les styles OpenLayers
+    link(rel="stylesheet", type="text/css", href="https://cdn.jsdelivr.net/gh/openlayers/openlayers.github.io@master/en/v6.5.0/css/ol.css")
+    // Lien vers le style CSS local
+    link(rel="stylesheet", type="text/css", href="/static/style.css")
+    // Script OpenLayers
+    script(type="text/javascript", src="https://cdn.jsdelivr.net/gh/openlayers/openlayers.github.io@master/en/v6.5.0/build/ol.js")
+  
+  body
+    h1 Résultats
+
+    // Ajouter un div pour afficher la carte
+    div(id="map")
+    
+    div
+      each result in results
+        div
+          h2= result.properties.ins_nom
+          p
+            span Type :
+            span= result.properties.eqt_type
+          p
+            span Localisation :
+            span= result.geometry.coordinates.join(", ")
+    
+    // Inclure le script JavaScript pour la carte
+    script(type="text/javascript", src="/static/map.js")
